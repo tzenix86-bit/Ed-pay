@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  
+  /* Use CSS variables for colors to allow easy dark mode switching */
+  --color-primary: var(--primary);
+  --color-on-primary: var(--on-primary);
+  --color-primary-container: var(--primary-container);
+  --color-on-primary-container: var(--on-primary-container);
+  
+  --color-secondary: var(--secondary);
+  --color-on-secondary: var(--on-secondary);
+  --color-secondary-container: var(--secondary-container);
+  --color-on-secondary-container: var(--on-secondary-container);
+  
+  --color-surface: var(--surface);
+  --color-on-surface: var(--on-surface);
+  --color-surface-variant: var(--surface-variant);
+  --color-on-surface-variant: var(--on-surface-variant);
+  
+  --color-outline: var(--outline);
+  --color-outline-variant: var(--outline-variant);
+  
+  --color-error: var(--error);
+  --color-on-error: var(--on-error);
+  --color-error-container: var(--error-container);
+  --color-on-error-container: var(--on-error-container);
+}
+
+@layer base {
+  :root {
+    --primary: #0f172a;
+    --on-primary: #ffffff;
+    --primary-container: #2563eb;
+    --on-primary-container: #ffffff;
+    
+    --secondary: #10b981;
+    --on-secondary: #ffffff;
+    --secondary-container: #ecfdf5;
+    --on-secondary-container: #047857;
+    
+    --surface: #ffffff;
+    --on-surface: #0f172a;
+    --surface-variant: #f8fafc;
+    --on-surface-variant: #64748b;
+    
+    --outline: #cbd5e1;
+    --outline-variant: #f1f5f9;
+    
+    --error: #e11d48;
+    --on-error: #ffffff;
+    --error-container: #fff1f2;
+    --on-error-container: #9f1239;
+  }
+
+  .dark {
+    --primary: #f8fafc;
+    --on-primary: #0f172a;
+    --primary-container: #3b82f6;
+    --on-primary-container: #ffffff;
+    
+    --secondary: #10b981;
+    --on-secondary: #ffffff;
+    --secondary-container: #064e3b;
+    --on-secondary-container: #ecfdf5;
+    
+    --surface: #0f172a;
+    --on-surface: #f8fafc;
+    --surface-variant: #1e293b;
+    --on-surface-variant: #94a3b8;
+    
+    --outline: #475569;
+    --outline-variant: #1e293b;
+    
+    --error: #fb7185;
+    --on-error: #ffffff;
+    --error-container: #4c0519;
+    --on-error-container: #fff1f2;
+  }
+
+  body {
+    @apply bg-surface text-on-surface antialiased transition-colors duration-200 selection:bg-primary-container/30;
+  }
+}
+
+/* Custom Utilities */
+@layer utilities {
+  .glass-card {
+    @apply bg-white/80 backdrop-blur-md border border-outline-variant/30 shadow-sm;
+  }
+}
